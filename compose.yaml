@@ -1,0 +1,25 @@
+services:
+  meting-api:
+    image: ghcr.io/metowolf/meting-api:latest
+    container_name: meting-api
+    restart: unless-stopped
+    entrypoint: ["bun", "--preload", "/app/patches/netease-https.js", "src/index.js"]
+    expose:
+      - "80"
+    environment:
+      HTTP_PORT: "80"
+      METING_URL: "https://meting.yuk1.org"
+    volumes:
+      - ./patches/netease-https.js:/app/patches/netease-https.js:ro
+
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: meting-proxy
+    restart: unless-stopped
+    depends_on:
+      - meting-api
+    ports:
+      - "3000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./site:/usr/share/nginx/html:ro

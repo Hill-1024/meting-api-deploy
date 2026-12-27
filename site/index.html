@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meting API</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <p class="eyebrow">Meting API</p>
+      <h1>音乐接口，简单可用。</h1>
+      <p class="lede">统一代理网易云、QQ、酷狗、百度与酷我音乐，返回标准的歌曲、歌单与歌词数据。</p>
+    </header>
+
+    <section class="card">
+      <h2>快速开始</h2>
+      <pre><code>GET /api?server=netease&amp;type=search&amp;id=%E5%91%A8%E6%9D%B0%E4%BC%A6</code></pre>
+      <p class="hint">也可以直接打开 <a href="/test">测试页</a> 试听示例。</p>
+    </section>
+
+    <section class="grid">
+      <div>
+        <h3>平台</h3>
+        <p><code>netease</code>, <code>tencent</code>, <code>kugou</code>, <code>baidu</code>, <code>kuwo</code></p>
+      </div>
+      <div>
+        <h3>类型</h3>
+        <p><code>search</code>, <code>song</code>, <code>playlist</code>, <code>artist</code>, <code>album</code>, <code>lrc</code>, <code>url</code>, <code>pic</code></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Powered by Meting</span>
+      <a href="/test">测试页</a>
+    </footer>
+  </main>
+</body>
+</html>
